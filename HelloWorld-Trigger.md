@@ -4,7 +4,7 @@ This trigger's code is found in the `javasdk/src/main/java/com.veeva.vault.custo
 
 ## In-depth code walkthrough
 
-This trigger's main business logic starts from line #19 onwards.
+This trigger's main business logic starts from line #21 onwards.
 
 ### Annotation
 
