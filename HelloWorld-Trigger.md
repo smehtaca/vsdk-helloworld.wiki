@@ -52,4 +52,28 @@ queryResponse.streamResults().forEach(queryResult -> {
     }
 });
 ```
+Next, we use a for each loop to loop over our recordChanges and check if the record is in our map.
+```
+for (RecordChange inputRecord : recordTriggerContext.getRecordChanges()) {
+    String recordName = inputRecord.getNew().getValue("name__v", ValueType.STRING);
+    String helloName = "Hello, " + recordName;
+    QueryResult existingRecord = nameRecordMap.get(helloName);
+
+```
+
+Finally, if the record has been found in the map, we set the current record's name to have the "Copy of" Prefix. Otherwise, we set it to have the "Hello, " prefix.
+```
+if(existingRecord != null) {
+                existingRecordId = existingRecord.getValue("id", ValueType.STRING);
+            }
+
+            if(existingRecordId != null) {
+                // Create this record as a related record with name to be of type "Copy of 'Hello, name__v'" if record already exists
+                inputRecord.getNew().setValue("name__v", "Copy of 'Hello, " + recordName + "'");
+                inputRecord.getNew().setValue("related_to__c", existingRecordId);
+            } else {
+                // Record with same name does not exist, save
+                inputRecord.getNew().setValue("name__v", helloName);
+            }
+```
 
