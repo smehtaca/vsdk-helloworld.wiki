@@ -19,9 +19,8 @@ This trigger first creates an instance of the Record Service which will later be
  RecordService recordService = ServiceLocator.locate(RecordService.class);
 ```
 
-
-```
 Next, we use a for each loop to loop over our recordChanges and get the name and id.
+
 ```
         for (RecordChange inputRecord : recordTriggerContext.getRecordChanges()) {
             List<Record> recordList = VaultCollections.newList();
